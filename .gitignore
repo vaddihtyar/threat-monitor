@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.env
+report.json
+threat_analysis.png
