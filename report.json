@@ -1,11 +1,12 @@
 {
-  "generated_at": "2026-12-20T21:13:03.479510",
+  "generated_at": "2026-12-21T16:21:07.344257",
+  "mode": "demo",
   "sources": [
     "Suricata logs (local)",
-    "VirusTotal API"
+    "VirusTotal API (demo)"
   ],
   "notifications": [
-    "Telegram"
+    "Terminal"
   ],
   "traffic_analysis": {
     "suspicious_ips": [
@@ -171,11 +172,26 @@
     }
   },
   "virustotal_analysis": {
-    "malicious_ips": [],
+    "malicious_ips": [
+      {
+        "ip": "10.128.0.215",
+        "reputation": -8,
+        "country": "PRIVATE",
+        "owner": "Internal Scanner",
+        "malicious": 3
+      },
+      {
+        "ip": "10.47.42.68",
+        "reputation": -15,
+        "country": "PRIVATE",
+        "owner": "Compromised Host",
+        "malicious": 7
+      }
+    ],
     "reputation_stats": {
       "clean": 3,
       "suspicious": 0,
-      "malicious": 0
+      "malicious": 2
     }
   },
   "response_actions": [
@@ -316,11 +332,25 @@
       "target": "5.9.158.75",
       "source": "suricata",
       "action": "blocked"
+    },
+    {
+      "type": "notify",
+      "target": "10.128.0.215",
+      "source": "virustotal",
+      "action": "telegram_sent",
+      "malicious_count": 3
+    },
+    {
+      "type": "notify",
+      "target": "10.47.42.68",
+      "source": "virustotal",
+      "action": "telegram_sent",
+      "malicious_count": 7
     }
   ],
   "summary": {
     "suspicious_ips_count": 23,
-    "malicious_ips_count": 0,
-    "actions_taken": 23
+    "malicious_ips_count": 2,
+    "actions_taken": 25
   }
 }
